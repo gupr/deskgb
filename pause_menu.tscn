@@ -1,0 +1,185 @@
+[gd_scene format=3 uid="uid://gytncqtspd2q"]
+
+[ext_resource type="Script" uid="uid://ysbba0kbdrun" path="res://pause_menu.gd" id="1_jxakh"]
+[ext_resource type="FontFile" uid="uid://dev4kb0dhjs53" path="res://assets/fonts/Early GameBoy.ttf" id="2_nwcfo"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_nwcfo"]
+font = ExtResource("2_nwcfo")
+font_size = 24
+
+[sub_resource type="LabelSettings" id="LabelSettings_05uyy"]
+font = ExtResource("2_nwcfo")
+
+[sub_resource type="GDScript" id="GDScript_hdmo1"]
+script/source = "extends VBoxContainer
+
+var config = ConfigFile.new()
+@export var min = 0.0
+@export var max = 30.0
+
+var path = \"user://config.cfg\"
+
+func _ready() -> void:
+	config.load(path)
+	$volumeSlider.value = config.get_value(\"setting\",\"volume\",50.0)
+	setVolume($volumeSlider.value)
+
+
+
+func _on_volume_slider_value_changed(value: float) -> void:
+	config.set_value(\"setting\",\"volume\",value)
+	config.save(path)
+	setVolume(value)
+
+func setVolume(value:float):
+	value = lerp(min,max,value/100)
+	AudioServer.set_bus_volume_linear(0,value)
+	print(value)
+"
+
+[sub_resource type="LabelSettings" id="LabelSettings_p81d2"]
+font = ExtResource("2_nwcfo")
+
+[node name="PauseMenu" type="PanelContainer" unique_id=1321086486]
+process_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_jxakh")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1219322338]
+layout_mode = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=1777877381]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="MarginContainer/VBoxContainer" unique_id=1644725565]
+layout_mode = 2
+text = "DeskGB v0.1"
+label_settings = SubResource("LabelSettings_nwcfo")
+horizontal_alignment = 1
+
+[node name="PauseMenuLabel" type="Label" parent="MarginContainer/VBoxContainer" unique_id=2076073605]
+layout_mode = 2
+text = "Pause Menu"
+label_settings = SubResource("LabelSettings_05uyy")
+
+[node name="Restart" type="Button" parent="MarginContainer/VBoxContainer" unique_id=1418750525]
+layout_mode = 2
+text = "Restart"
+
+[node name="Resume" type="Button" parent="MarginContainer/VBoxContainer" unique_id=1709435064]
+layout_mode = 2
+text = "Resume"
+
+[node name="ScreenToggle" type="Button" parent="MarginContainer/VBoxContainer" unique_id=92553988]
+layout_mode = 2
+toggle_mode = true
+button_pressed = true
+text = "Toggle Screen Overlay"
+
+[node name="HSeparator" type="HSeparator" parent="MarginContainer/VBoxContainer" unique_id=214027655]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=2131308370]
+layout_mode = 2
+script = SubResource("GDScript_hdmo1")
+
+[node name="volumeLabel" type="Label" parent="MarginContainer/VBoxContainer/VBoxContainer" unique_id=1529636874]
+layout_mode = 2
+text = "Volume"
+label_settings = SubResource("LabelSettings_p81d2")
+
+[node name="volumeSlider" type="HSlider" parent="MarginContainer/VBoxContainer/VBoxContainer" unique_id=407217745]
+layout_mode = 2
+value = 50.0
+
+[node name="ParallaxContainer" type="VBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=95412364]
+layout_mode = 2
+
+[node name="paraLabel" type="Label" parent="MarginContainer/VBoxContainer/ParallaxContainer" unique_id=436942463]
+layout_mode = 2
+text = "Parallax effect"
+label_settings = SubResource("LabelSettings_p81d2")
+
+[node name="ParaToggle" type="Button" parent="MarginContainer/VBoxContainer/ParallaxContainer" unique_id=1784180626]
+layout_mode = 2
+toggle_mode = true
+button_pressed = true
+text = "Parallax = On"
+
+[node name="paraDepth" type="Label" parent="MarginContainer/VBoxContainer/ParallaxContainer" unique_id=494952363]
+layout_mode = 2
+text = "Parallax depth"
+label_settings = SubResource("LabelSettings_p81d2")
+
+[node name="paraSlider" type="HSlider" parent="MarginContainer/VBoxContainer/ParallaxContainer" unique_id=424250385]
+layout_mode = 2
+max_value = 15.0
+value = 5.0
+
+[node name="FFContainer" type="VBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=1131699267]
+layout_mode = 2
+
+[node name="ffLabel" type="Label" parent="MarginContainer/VBoxContainer/FFContainer" unique_id=980244101]
+layout_mode = 2
+text = "fast forward"
+label_settings = SubResource("LabelSettings_p81d2")
+
+[node name="FFToggle" type="Button" parent="MarginContainer/VBoxContainer/FFContainer" unique_id=159597996]
+layout_mode = 2
+toggle_mode = true
+text = "Toggle FF"
+
+[node name="ffLabel2" type="Label" parent="MarginContainer/VBoxContainer/FFContainer" unique_id=1427177615]
+layout_mode = 2
+text = "ff speed"
+label_settings = SubResource("LabelSettings_p81d2")
+
+[node name="ffSlider" type="HSlider" parent="MarginContainer/VBoxContainer/FFContainer" unique_id=2132396796]
+layout_mode = 2
+min_value = 1.0
+max_value = 8.0
+value = 1.0
+
+[node name="AlwaysTop" type="Button" parent="MarginContainer/VBoxContainer" unique_id=1798083008]
+layout_mode = 2
+toggle_mode = true
+button_pressed = true
+text = "Window Always On Top = True"
+
+[node name="VSync" type="Button" parent="MarginContainer/VBoxContainer" unique_id=564384275]
+layout_mode = 2
+toggle_mode = true
+button_pressed = true
+text = "VSYNC = ON"
+
+[node name="HSeparator2" type="HSeparator" parent="MarginContainer/VBoxContainer" unique_id=679465156]
+modulate = Color(0.83521503, 0.8880271, 0.88563234, 1)
+layout_mode = 2
+
+[node name="EXIT" type="Button" parent="MarginContainer/VBoxContainer" unique_id=112293203]
+layout_mode = 2
+text = "EXIT
+"
+
+[connection signal="pressed" from="MarginContainer/VBoxContainer/Restart" to="." method="_on_restart_pressed"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/Resume" to="." method="_on_resume_pressed"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/ScreenToggle" to="." method="_on_screen_toggle_pressed"]
+[connection signal="toggled" from="MarginContainer/VBoxContainer/ScreenToggle" to="." method="_on_screen_toggle_toggled"]
+[connection signal="value_changed" from="MarginContainer/VBoxContainer/VBoxContainer/volumeSlider" to="MarginContainer/VBoxContainer/VBoxContainer" method="_on_volume_slider_value_changed"]
+[connection signal="toggled" from="MarginContainer/VBoxContainer/ParallaxContainer/ParaToggle" to="." method="_on_para_toggle_toggled"]
+[connection signal="value_changed" from="MarginContainer/VBoxContainer/ParallaxContainer/paraSlider" to="." method="_on_para_slider_value_changed"]
+[connection signal="toggled" from="MarginContainer/VBoxContainer/FFContainer/FFToggle" to="." method="_on_ff_toggle_toggled"]
+[connection signal="value_changed" from="MarginContainer/VBoxContainer/FFContainer/ffSlider" to="." method="_on_ff_slider_value_changed"]
+[connection signal="toggled" from="MarginContainer/VBoxContainer/AlwaysTop" to="." method="_on_always_top_toggled"]
+[connection signal="toggled" from="MarginContainer/VBoxContainer/VSync" to="." method="_on_v_sync_toggled"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/EXIT" to="." method="_on_exit_pressed"]

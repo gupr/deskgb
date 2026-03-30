@@ -1,0 +1,17 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://wuaaeiibix8b"]
+
+[ext_resource type="Texture2D" uid="uid://dmro6wyebojw0" path="res://assets/models/gameboy_gameboy.png" id="1_tpe3v"]
+
+[resource]
+resource_name = "SCREEN"
+transparency = 4
+cull_mode = 2
+albedo_color = Color(1, 1, 1, 0.61960787)
+albedo_texture = ExtResource("1_tpe3v")
+metallic_specular = 0.25
+roughness = 0.25
+rim_enabled = true
+ao_enabled = true
+refraction_scale = 1.0
+refraction_texture = ExtResource("1_tpe3v")
+texture_filter = 2

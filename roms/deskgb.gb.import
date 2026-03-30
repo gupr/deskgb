@@ -1,0 +1,15 @@
+[remap]
+
+importer="RomImporter"
+type="Rom"
+uid="uid://bdk7wr1ya8sn"
+path="res://.godot/imported/deskgb.gb-4753bfd22c0d0d294523d5c5b502de34.tres"
+
+[deps]
+
+source_file="res://roms/deskgb.gb"
+dest_files=["res://.godot/imported/deskgb.gb-4753bfd22c0d0d294523d5c5b502de34.tres"]
+
+[params]
+
+compression=0

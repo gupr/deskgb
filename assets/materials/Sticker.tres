@@ -1,0 +1,10 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://caci4gjug8l5s"]
+
+[ext_resource type="Texture2D" uid="uid://dmro6wyebojw0" path="res://assets/models/gameboy_gameboy.png" id="1_b6nbm"]
+
+[resource]
+resource_name = "Sticker"
+cull_mode = 2
+albedo_texture = ExtResource("1_b6nbm")
+roughness = 0.35
+texture_filter = 2

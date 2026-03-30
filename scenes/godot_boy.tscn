@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://cg1rgs0nrqcsc"]
+
+[ext_resource type="Script" uid="uid://dsk40qsvflju" path="res://scripts/godot_boy.gd" id="1_u7y8x"]
+[ext_resource type="PackedScene" uid="uid://gytncqtspd2q" path="res://pause_menu.tscn" id="3_cc4ej"]
+
+[sub_resource type="AudioStreamGenerator" id="AudioStreamGenerator_pgd8n"]
+
+[node name="GodotBoy" type="Node" unique_id=1683205225]
+script = ExtResource("1_u7y8x")
+
+[node name="speaker" type="AudioStreamPlayer" parent="." unique_id=1754726455]
+unique_name_in_owner = true
+stream = SubResource("AudioStreamGenerator_pgd8n")
+volume_db = -27.269
+autoplay = true
+
+[node name="PauseMenu" parent="." unique_id=431912068 instance=ExtResource("3_cc4ej")]
+visible = false
+offset_left = -142.0
+offset_top = -194.5
+offset_right = 142.0
+offset_bottom = 194.5
+
+[connection signal="ff_set_speed" from="PauseMenu" to="." method="_on_pause_menu_ff_set_speed"]
+[connection signal="ff_toggled" from="PauseMenu" to="." method="_on_pause_menu_ff_toggled"]
+[connection signal="parallax_depth" from="PauseMenu" to="." method="_on_pause_menu_parallax_depth"]
+[connection signal="parallax_toggled" from="PauseMenu" to="." method="_on_pause_menu_parallax_toggled"]
+[connection signal="pause" from="PauseMenu" to="." method="_on_pause_menu_pause"]
+[connection signal="restart" from="PauseMenu" to="." method="_on_pause_menu_restart"]
+[connection signal="resume" from="PauseMenu" to="." method="_on_pause_menu_resume"]
+[connection signal="screen_toggled" from="PauseMenu" to="." method="_on_pause_menu_screen_toggled"]

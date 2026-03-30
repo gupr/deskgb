@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://cedssk1cf6qgx"]
+
+[ext_resource type="Script" uid="uid://b8ig5i506ghy3" path="res://scenes/main.gd" id="1_pw63i"]
+[ext_resource type="PackedScene" uid="uid://byhuj6woes1qr" path="res://scenes/gameboy.tscn" id="1_w2twt"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_pw63i"]
+sky_top_color = Color(1, 1, 1, 1)
+sky_horizon_color = Color(0.5740385, 0.70672524, 0.6945991, 1)
+ground_bottom_color = Color(0.62873644, 0.63744146, 0.65050346, 1)
+
+[sub_resource type="Sky" id="Sky_7ykc4"]
+sky_material = SubResource("ProceduralSkyMaterial_pw63i")
+
+[sub_resource type="Environment" id="Environment_pu3yx"]
+background_color = Color(0.69553167, 0.7893078, 0.72118837, 1)
+sky = SubResource("Sky_7ykc4")
+ambient_light_source = 2
+ambient_light_color = Color(1, 1, 1, 1)
+reflected_light_source = 2
+tonemap_mode = 2
+sdfgi_use_occlusion = true
+
+[node name="Main" type="Node3D" unique_id=1221821677]
+script = ExtResource("1_pw63i")
+
+[node name="Gameboy" parent="." unique_id=2119927429 instance=ExtResource("1_w2twt")]
+
+[node name="Env" type="Node" parent="." unique_id=1919927159]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="Env" unique_id=743872372]
+environment = SubResource("Environment_pu3yx")
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=499323306]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.057784498, 1.06643)
+near = 0.007

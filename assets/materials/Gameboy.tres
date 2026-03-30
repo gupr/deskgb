@@ -1,0 +1,10 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://cqo6gdxklkx4t"]
+
+[ext_resource type="Texture2D" uid="uid://dmro6wyebojw0" path="res://assets/models/gameboy_gameboy.png" id="1_y7maq"]
+
+[resource]
+resource_name = "Gameboy"
+cull_mode = 2
+albedo_texture = ExtResource("1_y7maq")
+roughness = 0.6
+texture_filter = 1
