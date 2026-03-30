@@ -1,0 +1,76 @@
+# godot
+.import/
+.godot/
+.export/
+export/
+exports/
+
+# build
+build/
+dist/
+bin/
+
+# export config
+export.cfg
+export_presets.cfg
+
+# csharp mono
+.mono/
+mono_crash.*
+*.csproj
+*.sln
+*.user
+*.userprefs
+*.mdb
+*.opendb
+*.pidb
+*.svclog
+
+# nuget
+.nuget/
+packages/
+
+# roms
+*.gb
+*.gbc
+
+# emulator data
+*.sav
+*.save
+*.state
+*.rtc
+bios.bin
+
+# ide
+.vscode/
+.idea/
+*.sln.iml
+
+# os
+.DS_Store
+Thumbs.db
+
+# misc
+*.log
+*.tmp
+*.temp
+*~
+*.bak
+
+# crashes
+*.dmp
+*.stackdump
+
+# exports
+*.exe
+*.apk
+*.ipa
+*.x86_64
+*.pck
+
+# gdextension allow
+!addons/godotboy/
+!addons/godotboy/**
+!addons/godotboy/*.dll
+!addons/godotboy/*.gdextension
+!addons/godotboy/*.uid
